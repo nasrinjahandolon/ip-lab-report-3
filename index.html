@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator & Countdown Timer</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#e5e5e5;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:40px;
+      gap:30px;
+    }
+
+    .container{
+      width:520px;
+      background:#f4f4f4;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      text-align:center;
+    }
+
+    h1{
+      margin-bottom:25px;
+      font-size:28px;
+      color:#000;
+    }
+
+    /* Calculator */
+
+    #display{
+      width:100%;
+      height:70px;
+      font-size:28px;
+      margin-bottom:20px;
+      border:1px solid #ccc;
+      padding-right:10px;
+      text-align:right;
+      background:white;
+    }
+
+    .buttons{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+
+    .buttons button{
+      height:60px;
+      font-size:28px;
+      border:1px solid #999;
+      background:#f2f2f2;
+      cursor:pointer;
+      border-radius:4px;
+    }
+
+    .buttons button:hover{
+      background:#ddd;
+    }
+
+    /* Timer */
+
+    #seconds{
+      width:220px;
+      height:40px;
+      padding:10px;
+      font-size:22px;
+      margin-bottom:20px;
+    }
+
+    #time{
+      font-size:60px;
+      font-weight:bold;
+      margin-bottom:25px;
+    }
+
+    .timer-buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+    }
+
+    .timer-buttons button{
+      width:90px;
+      height:50px;
+      font-size:22px;
+      border:1px solid #999;
+      background:#f2f2f2;
+      cursor:pointer;
+      border-radius:4px;
+    }
+
+    .timer-buttons button:hover{
+      background:#ddd;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Calculator -->
+  <div class="container">
+
+    <h1>Calculator</h1>
+
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('/')">/</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('*')">*</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('-')">-</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="appendValue('+')">+</button>
+
+    </div>
+  </div>
+
+
+  <!-- Countdown Timer -->
+  <div class="container">
+
+    <h1>Countdown Timer</h1>
+
+    <input type="number" id="seconds" placeholder="Seconds">
+
+    <div id="time">0</div>
+
+    <div class="timer-buttons">
+      <button onclick="startTimer()">Start</button>
+      <button onclick="stopTimer()">Stop</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* Calculator */
+
+    function appendValue(value){
+      document.getElementById("display").value += value;
+    }
+
+    function clearDisplay(){
+      document.getElementById("display").value = "";
+    }
+
+    function calculate(){
+      let result = eval(document.getElementById("display").value);
+      document.getElementById("display").value = result;
+    }
+
+
+    /* Countdown Timer */
+
+    let timer;
+    let timeLeft;
+
+    function startTimer(){
+
+      timeLeft = document.getElementById("seconds").value;
+
+      clearInterval(timer);
+
+      timer = setInterval(function(){
+
+        document.getElementById("time").innerHTML = timeLeft;
+
+        if(timeLeft <= 0){
+          clearInterval(timer);
+          document.getElementById("time").innerHTML = "Time Up!";
+        }
+
+        timeLeft--;
+
+      },1000);
+    }
+
+    function stopTimer(){
+      clearInterval(timer);
+    }
+
+    function resetTimer(){
+      clearInterval(timer);
+      document.getElementById("time").innerHTML = "0";
+      document.getElementById("seconds").value = "";
+    }
+
+  </script>
+
+</body>
+</html>
